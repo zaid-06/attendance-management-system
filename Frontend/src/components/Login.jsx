@@ -1,28 +1,31 @@
 import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { loginApi } from "../api/auth.api";
+import BackToHome from "./BackToHome";
 
 export default function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirect = searchParams.get("redirect") || "/";
 
   const handleSubmit = async () => {
-    try {
-      const res = await loginApi({
-        username,
-        password,
-      });
+    // try {
+    //   const res = await loginApi({
+    //     username,
+    //     password,
+    //   });
 
-      // Save login state
       localStorage.setItem("isLoggedIn", "true");
-      localStorage.setItem("user", JSON.stringify(res.data.user));
+      // localStorage.setItem("user", JSON.stringify(res.data.user));
 
-      // Reload page to update App state
-      window.location.reload();
-    } catch (err) {
-      console.error(err);
-      setError("Invalid username or password");
-    }
+      navigate(redirect, { replace: true });
+    // } catch (err) {
+    //   console.error(err);
+    //   setError("Invalid username or password");
+    // }
   };
 
   return (
@@ -54,10 +57,14 @@ export default function Login() {
 
         <button
           onClick={handleSubmit}
-          className="w-full bg-blue-500 text-white py-2 rounded"
+          className="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600"
         >
           Login
         </button>
+
+        <div className="mt-4 flex justify-center">
+          <BackToHome />
+        </div>
       </div>
     </div>
   );

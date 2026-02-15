@@ -1,13 +1,15 @@
 import { useState } from "react"
 
 export default function Header() {
-  const userId = localStorage.getItem("userId")
+  const userJson = localStorage.getItem("user")
+  const user = userJson ? (() => { try { return JSON.parse(userJson) } catch { return null } })() : null
+  const displayName = user?.username || user?.name || "Teacher"
   const [open, setOpen] = useState(false)
 
   const logout = () => {
     localStorage.removeItem("isLoggedIn")
-    localStorage.removeItem("userId")
-    window.location.reload()
+    localStorage.removeItem("user")
+    window.location.href = "/"
   }
 
   return (
@@ -29,9 +31,9 @@ export default function Header() {
           className="flex items-center gap-2 bg-blue-600 px-3 py-2 rounded hover:bg-blue-700"
         >
           <div className="w-8 h-8 rounded-full bg-white text-blue-600 flex items-center justify-center font-bold">
-            {userId?.charAt(0).toUpperCase()}
+            {displayName?.charAt(0).toUpperCase()}
           </div>
-          <span className="text-sm">{userId}</span>
+          <span className="text-sm">{displayName}</span>
         </button>
         
 
